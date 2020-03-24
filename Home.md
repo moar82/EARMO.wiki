@@ -34,7 +34,7 @@ If the above mentioned requirements are met, EARMO can be executed following the
 
 The config.prop contains different parameters to execute RefactoringStandarStudyAndroid.Jar
 
-First, it is important to mentioned that in our experiments we used dex2jar tool in order to extract the Java source code from a *.apk file (Android app).
+First, it is important to mentioned that in our experiments we used [dex2jar tool](https://sourceforge.net/projects/dex2jar) in order to extract the Java source code from a *.apk file (Android app).
 
 To change the path of the app you want to analyze replace <p> in pathProjecttoAnalize key to the path of the app's root folder.
 

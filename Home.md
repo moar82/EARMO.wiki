@@ -1,7 +1,7 @@
 Welcome to the EARMO implementation wiki!
 
 # Introduction
-EARMO (Energy-Aware Refactoring Approach for Mobile Apps) is an anti-pattern correction approach that accounts for energy consumption when refactoring mobile anti-patterns. It was published in IEEE Transactions of Software Engineering Journal.
+[EARMO](https://moar82.github.io/EARMO/) (Energy-Aware Refactoring Approach for Mobile Apps) is an anti-pattern correction approach that accounts for energy consumption when refactoring mobile anti-patterns. It was published in IEEE Transactions of Software Engineering Journal.
 
 This document contains an explanation of how to setup and use EARMO.
 EARMO is implemented as a Java console executable file. Based on the energy delta's derived from  a preliminary study using an electronic bench, and a dataset of 20 Android apps, we can optimize energy consumption of mobiles apps and design quality.  What EARMO does is to suggests developers a sequence of refactoring operations to improve the design quality of an Android app, without changing the functionality.  If applied, the suggested refactoring operations  correct the following software anti patterns: Blob, Lazy class, Long parameter List, Spaghetti code, Refused Parent Bequest Speculative generality; and the following Android energy smells: Binding Resources too early, releasing resources too late, internal getter and setters, and HashMap usage.
@@ -103,4 +103,6 @@ You are also provided with the refactoring sequence applied:
 
 The numbers represent the ID of the refactoring generated for the app in question. You will find the complete list of refactorings in  **refactoringList-.txt** file 
 
+# References
 
+[EARMO website] (https://moar82.github.io/EARMO/)

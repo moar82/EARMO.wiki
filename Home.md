@@ -49,59 +49,58 @@ And the type of anti-patterns you want to detect:
 
 `detectedAntipatterns=LargeClassLowCohesion,Blob,RefusedParentBequest,LazyClass,LongParameterList,SpaghettiCode,SpeculativeGenerality,BindingResources2Early,ReleasingResources2Late,InternalGetterAndSettersAndroid,HashMapUsageAndroid`
 
-Set `independentRuns=n`, where n is the number of independent execution runs you want to perform.  Remember that EARMO uses metaheuristics techniques which generate different solutions every time you executed it, so you need to perform several runs in order to have statistical confidence of the results. 
+Set `independentRuns=n`, where n is the number of independent execution runs you want to perform.  Remember that EARMO uses metaheuristics techniques which generate different solutions every time you execute it, so you need to perform several runs in order to have statistical confidence of the results. 
 
-You can select the type of anti-patterns you want to remove by the generated refactoring sequence:
-
-
-Set **androidEnergyDeltas** with the path to the "Deltas of energy consumption by refactoring type file"
+Set **androidEnergyDeltas** key with the path to the [deltas of energy consumption file](https://moar82.github.io/EARMO/earmo_executable/deltas.txt) in the app's root folder
 Example:  `androidEnergyDeltas=deltas.txt`
 
-Replace **energyOr** with E0's path.  E0 is the original App energy usage in Joules, expressed in double format.  For example E0.txt with the measurement 21.28127 in the first line for Android calculator.
+Replace **energyOr** with E0's path.  E0 is the original App energy usage in Joules, expressed in double format.  For example: E0.txt with the real number 21.28127 in the first line.  This example is based on Android's calculator.
 
-**We provided a file with E0 for the 13 apps validated (Table 14), called E0_forTable_14.txt
+**We provided a file with E0 for the 13 apps validated (Table 14 of the paper), called E0_forTable_14.txt
 
 # Interpreting the results
 
-Below we present a sample of one execution of MOCell algorithm. This file will be created in the app's root folder if the parameters were correctly set, and there were no execptions.
+Below we present a sample of one execution of MOCell algorithm. This file will be created in the app's root folder if the parameters were correctly set, and there were no exceptions.
 
-`Number of classes in the original system: 43`
- `Number of refactoring opp. 196`
-`Original anti-pattern count`
-`7 solutions for LargeClassLowCohesion in  in 119 ms.`
-`2 solutions for Blob in  in 4 ms.`
-`8 solutions for RefusedParentBequest in  in 12 ms.`
-`3 solutions for LazyClass in  in 12 ms.`
-`0 solutions for LongParameterList in  in 11 ms.`
-`5 solutions for SpeculativeGenerality in  in 3 ms.`
-`0 solutions for BindingResources2Early in  in 1 ms.`
-`14 solutions for InternalGetterAndSettersAndroid in  in 3 ms.`
-`0 solutions for HashMapUsageAndroid in  in 2 ms.`
-`OriginalFitness: 0.9069767441860466`
-`fitness:-0.9941860465116279 16.973195317514154  total Nodes:73 ref.success:-1 ref.failed:-1`
-`Num. of evaluations: 0`
-`Best solution defect count`
-`6 solutions for LargeClassLowCohesion in results-MOCell-0-p50 in 158 ms.`
-`0 solutions for Blob in results-MOCell-0-p50 in 3 ms.`
-`2 solutions for RefusedParentBequest in results-MOCell-0-p50 in 7 ms.`
-`0 solutions for LazyClass in results-MOCell-0-p50 in 3 ms.`
-`0 solutions for LongParameterList in results-MOCell-0-p50 in 2 ms.`
-`0 solutions for SpeculativeGenerality in results-MOCell-0-p50 in 2 ms.`
-`0 solutions for BindingResources2Early in results-MOCell-0-p50 in 1 ms.`
-`0 solutions for InternalGetterAndSettersAndroid in results-MOCell-0-p50 in 2 ms.`
-`0 solutions for HashMapUsageAndroid in results-MOCell-0-p50 in 3 ms.`
-`Sequence:97, 7, 45, 184, 68, 194, 172, 13, 104, 84, 62, 125, 94, 52, 174, 32, 133, 50, 140, 162, 39, 48, 9, 116, 21, 28, 41, 38, 35, 51, 80, 27, 2, 43, 17, 31, 196, 8, 12, 40, 1, 3, 10, 191, 187, 20, 19, 190, 34, 195, 22, 29, 15, 16, 36, 188, 37, 72, 25, 30, 47, 4, 33, 26, 42, 120, 122, 158, 117, 123, 119, 150, 151`
+```
+Number of classes in the original system: 43
+ Number of refactoring opp. 196
+Original anti-pattern count
+7 solutions for LargeClassLowCohesion in  in 119 ms.
+2 solutions for Blob in  in 4 ms.
+8 solutions for RefusedParentBequest in  in 12 ms.
+3 solutions for LazyClass in  in 12 ms.
+0 solutions for LongParameterList in  in 11 ms.
+5 solutions for SpeculativeGenerality in  in 3 ms.
+0 solutions for BindingResources2Early in  in 1 ms.
+14 solutions for InternalGetterAndSettersAndroid in  in 3 ms.
+0 solutions for HashMapUsageAndroid in  in 2 ms.
+OriginalFitness: 0.9069767441860466
+fitness:-0.9941860465116279 16.973195317514154  total Nodes:73 ref.success:-1 ref.failed:-1
+Num. of evaluations: 0
+Best solution defect count
+6 solutions for LargeClassLowCohesion in results-MOCell-0-p50 in 158 ms.
+0 solutions for Blob in results-MOCell-0-p50 in 3 ms.
+2 solutions for RefusedParentBequest in results-MOCell-0-p50 in 7 ms.
+0 solutions for LazyClass in results-MOCell-0-p50 in 3 ms.
+0 solutions for LongParameterList in results-MOCell-0-p50 in 2 ms.
+0 solutions for SpeculativeGenerality in results-MOCell-0-p50 in 2 ms.
+0 solutions for BindingResources2Early in results-MOCell-0-p50 in 1 ms.
+0 solutions for InternalGetterAndSettersAndroid in results-MOCell-0-p50 in 2 ms.
+0 solutions for HashMapUsageAndroid in results-MOCell-0-p50 in 3 ms.
+Sequence:97, 7, 45, 184, 68, 194, 172, 13, 104, 84, 62, 125, 94, 52, 174, 32, 133, 50, 140, 162, 39, 48, 9, 116, 21, 28, 41, 38, 35, 51, 80, 27, 2, 43, 17, 31, 196, 8, 12, 40, 1, 3, 10, 191, 187, 20, 19, 190, 34, 195, 22, 29, 15, 16, 36, 188, 37, 72, 25, 30, 47, 4, 33, 26, 42, 120, 122, 158, 117, 123, 119, 150, 151
+```
 
 Typically you will be interested in the following line:
 `fitness:-0.9941860465116279 16.973195317514154  total Nodes:73 ref.success:-1 ref.failed:-1`
 
-The first real number after **fitness:** is the result of Equation 5 in the paper.
+The first real number after **fitness:** is the result of **Equation 5** in the paper.
 The second real number after the space is the estimated energy consumption of the app in Joules after applying the refactoring sequence.
-total Nodes is the number of refactorings in the sequence.
+**total Nodes** is the number of refactorings in the sequence.
 
 You are also provided with the refactoring sequence applied:
 `Sequence:97, 7, 45, 184, 68, 194, 172, 13, 104, 84, 62, 125, 94, 52, 174, 32, 133, 50, 140, 162, 39, 48, 9, 116, 21, 28, 41, 38, 35, 51, 80, 27, 2, 43, 17, 31, 196, 8, 12, 40, 1, 3, 10, 191, 187, 20, 19, 190, 34, 195, 22, 29, 15, 16, 36, 188, 37, 72, 25, 30, 47, 4, 33, 26, 42, 120, 122, 158, 117, 123, 119, 150, 151`
 
-The numbers represent the ID of the refactoring generated for the app in question. You will find the complete list of refactorings in the **refactoringList-.txt** file 
+The numbers represent the ID of the refactoring generated for the app in question. You will find the complete list of refactorings in  **refactoringList-.txt** file 
 
 

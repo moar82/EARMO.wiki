@@ -37,21 +37,22 @@ The config.prop contains different parameters to execute RefactoringStandarStudy
 First, it is important to mentioned that in our experiments we used dex2jar tool in order to extract the Java source code from a *.apk file (Android app).
 
 To change the path of the app you want to analyze replace <p> in pathProjecttoAnalize key to the path of the app's root folder.
+
 Example: /your_folder/air.air.air.com.tabc.gsn-2014_5_11-dex2jar/air.air.air.com.tabc.gsn-2014_5_11-dex2jar/air.air.air.com.tabc.gsn-2014_5_11-dex2jar.jar
 
-Replace <q> in **outputDirectory key** to the path where you want to store the results of the refactoring process
+Set  **outputDirectory key** to the path where you want to store the results of the refactoring process
 
 Ensure that the key generateFromSourceCode is set to `generateFromSourceCode=2` for analyzing  .jar files.
 `generateFromSourceCode=0`works for .class files (extracting the content of the jar file to a new folder)
 
 And the type of anti-patterns you want to detect:
-`detectedAntipatterns=LazyClass,LongParameterList,SpaghettiCode,Blob,SpeculativeGenerality`
+
+`detectedAntipatterns=LargeClassLowCohesion,Blob,RefusedParentBequest,LazyClass,LongParameterList,SpaghettiCode,SpeculativeGenerality,BindingResources2Early,ReleasingResources2Late,InternalGetterAndSettersAndroid,HashMapUsageAndroid`
 
 Set `independentRuns=n`, where n is the number of independent execution runs you want to perform.  Remember that EARMO uses metaheuristics techniques which generate different solutions every time you executed it, so you need to perform several runs in order to have statistical confidence of the results. 
 
 You can select the type of anti-patterns you want to remove by the generated refactoring sequence:
 
-`detectedAntipatterns=LargeClassLowCohesion,Blob,RefusedParentBequest,LazyClass,LongParameterList,SpaghettiCode,SpeculativeGenerality,BindingResources2Early,ReleasingResources2Late,InternalGetterAndSettersAndroid,HashMapUsageAndroid`
 
 Set **androidEnergyDeltas** with the path to the "Deltas of energy consumption by refactoring type file"
 Example:  `androidEnergyDeltas=deltas.txt`
